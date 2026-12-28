@@ -43,14 +43,15 @@ article h3{font-size:30px}article p{margin-top:6px}
 .n{font-weight:600}.m{color:var(--mute);font-size:15px}
 .go{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;padding:8px 16px;border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;text-align:center}
 #none{padding:28px 0}h2{font-size:36px;padding-top:34px}
-footer{background:#0e0f11;color:#d2d3d6;margin-top:40px;padding:28px 0 36px}footer p+p{margin-top:10px}footer a{color:#fff}
+footer{background:#0e0f11;color:#d2d3d6;margin-top:40px;padding:28px 0 36px}footer p+p{margin-top:10px}footer a{color:#fff}summary{cursor:pointer;padding:12px 0;min-height:44px}
 </style>
 <div class="note"><p class="w">Non siamo le aziende. Ti candidi solo sul loro sito ufficiale, e nessuno deve chiederti soldi per un colloquio.</p></div>
 <main class="w"><div id="az"><h2>Aziende</h2><div id="list"></div></div>
 <div id="co"><h2>Concorsi pubblici</h2><div id="con"></div></div>
 <p id="none" hidden>Nessun risultato. Prova con il solo nome dell’azienda, oppure scrivici nei commenti su TikTok quale vuoi che controlliamo.</p></main>
 <footer><div class="w"><p>Le offerte cambiano ogni giorno: fa fede il sito dell’azienda o il bando ufficiale.</p>
-<p>TikTok: <a href="https://www.tiktok.com/@storieditalia" target="_blank" rel="noopener">@storieditalia</a><br>Email: info@storieditalia.eu</p></div></footer>
+<p>TikTok: <a href="https://www.tiktok.com/@storieditalia" target="_blank" rel="noopener">@storieditalia</a><br>Email: info@storieditalia.eu</p>
+<details><summary>Privacy e statistiche</summary><p>Usiamo GoatCounter per contare le visite e i clic sui pulsanti. Non usa cookie e non salva il tuo indirizzo IP. Raccoglie dati aggregati: pagina di provenienza, Paese, lingua, browser, sistema operativo e larghezza dello schermo. Non registriamo quello che scrivi nella ricerca. I dati stanno su server in Germania e Finlandia. Per domande scrivi all’email qui sopra.</p></details></div></footer>
 <script>{
 // Aggiungere in cima l'ultima azienda pubblicata. k = parole extra per la ricerca
 const A=[
@@ -71,5 +72,10 @@ const ok=x=>(!x.end||Date.now()<Date.parse(x.end))&&w.every(s=>f([x.t,x.r,x.n,x.
 const a=A.filter(ok),c=C.filter(ok);$("list").innerHTML=a.map(card).join("");$("con").innerHTML=c.map(card).join("");
 $("az").hidden=!a.length;$("co").hidden=!c.length;$("none").hidden=!!(a.length+c.length)};
 $("q").addEventListener("input",draw);draw();
+// Conta i clic sui pulsanti: evento "candidati-nome-azienda"
+document.querySelector("main").addEventListener("click",e=>{const a=e.target.closest("a.go");if(!a)return;
+const t=a.closest("article").querySelector("h3").textContent;
+window.goatcounter?.count?.({path:"candidati-"+f(t).replace(/[^a-z0-9]+/g,"-"),title:"Candidati: "+t,event:true})});
 }</script>
+<script data-goatcounter="https://chiassume.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
