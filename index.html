@@ -37,6 +37,11 @@ input::placeholder{color:#63676e}
 <input id="q" type="search" placeholder="Es. Saipem, Torino, cuoco" autocomplete="off"></div></header>
 <div class="tri"></div>
 <style>
+nav{display:flex;border-bottom:1px solid var(--line)}
+nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;color:var(--ink);font-weight:600}
+</style>
+<nav aria-label="Sezioni"><a href="#aziende">Aziende</a><a href="#concorsi">Concorsi</a></nav>
+<style>
 .note{background:var(--warn);padding:14px 0;font-weight:500}
 article{padding:22px 0;border-bottom:1px solid var(--line)}
 article h3{font-size:30px}article p{margin-top:6px}
@@ -46,8 +51,9 @@ article h3{font-size:30px}article p{margin-top:6px}
 footer{background:#0e0f11;color:#d2d3d6;margin-top:40px;padding:28px 0 36px}footer p+p{margin-top:10px}footer a{color:#fff}summary{cursor:pointer;padding:12px 0;min-height:44px}
 </style>
 <div class="note"><p class="w">Non siamo le aziende. Ti candidi solo sul loro sito ufficiale, e nessuno deve chiederti soldi per un colloquio.</p></div>
-<main class="w"><div id="az"><h2>Aziende</h2><div id="list"></div></div>
-<div id="co"><h2>Concorsi pubblici</h2><div id="con"></div></div>
+<main class="w"><div id="az"><h2 id="aziende">Aziende</h2><div id="list"></div></div>
+<div id="co"><h2 id="concorsi">Concorsi pubblici</h2>
+<p class="m">In ordine di scadenza. Quelli chiusi spariscono da soli. Controllati il 28/12/2026.</p><div id="con"></div></div>
 <p id="none" hidden>Nessun risultato. Prova con il solo nome dell’azienda, oppure scrivici nei commenti su TikTok quale vuoi che controlliamo.</p></main>
 <footer><div class="w"><p>Le offerte cambiano ogni giorno: fa fede il sito dell’azienda o il bando ufficiale.</p>
 <p>TikTok: <a href="https://www.tiktok.com/@storieditalia" target="_blank" rel="noopener">@storieditalia</a><br>Email: info@storieditalia.eu</p>
@@ -63,7 +69,23 @@ const A=[
 {t:"Snam",n:"62 annunci",d:"28/12/2026",r:"Manutenzione della rete gas, termoidraulici, elettricisti, frigoristi. Padova, Siena, Bologna, Reggio Emilia, Arezzo, Roma, Milano.",u:"https://snam.wd103.myworkdayjobs.com/Carriere",k:"manutentore energia spoleto codroipo pordenone"},
 {t:"Leonardo",r:"Aerospazio, elicotteri, sicurezza informatica. Il sito elenca anche offerte all’estero.",i:"Tocca “Refine Your Search” e scegli l’Italia.",d:"28/12/2026",u:"https://leonardocompany.wd3.myworkdayjobs.com/LeonardoCareerSite",k:"roma genova firenze pomezia vergiate"}];
 const C=[
-{t:"Guardia di Finanza",n:"1.640 allievi finanzieri",r:"Con il diploma. Limite di età di 24 anni, 25 per i posti riservati ai volontari delle Forze Armate.",i:"Domande entro le 12:00 di sabato 2 gennaio 2027.",u:"https://concorsi.gdf.gov.it/",b:"Vai al portale concorsi",end:"2027-01-02T12:00:00+01:00"},
+{"t": "ASST Santi Paolo e Carlo", "n": "100 posti a Milano, contratto di 12 mesi", "r": "50 infermieri, 25 tecnici di laboratorio, 25 tecnici di radiologia.", "i": "Domande entro le 12:00 di giovedì 31 dicembre.", "u": "https://www.asst-santipaolocarlo.it/concorsi", "b": "Vai ai bandi dell’ospedale", "end": "2026-12-31T12:00:00+01:00", "k": "ospedale sanità infermiere"},
+{"t": "Guardia di Finanza", "n": "1.640 allievi finanzieri", "r": "Con il diploma. Controlla i limiti di età nel bando.", "i": "Domande entro le 12:00 di sabato 2 gennaio 2027.", "u": "https://concorsi.gdf.gov.it/", "b": "Vai al portale concorsi", "end": "2027-01-02T12:00:00+01:00", "k": "militare divisa forze armate"},
+{"t": "ASL Alessandria", "n": "10 assistenti sanitari, incarico di 12 mesi", "r": "Serve la laurea nella professione.", "i": "Domande entro sabato 2 gennaio 2027.", "u": "https://www.aslal.it/concorsi-e-selezioni", "b": "Vai ai bandi dell’ASL", "end": "2027-01-02T23:59:59+01:00", "k": "piemonte sanità"},
+{"t": "ASL Napoli 2 Nord", "n": "5 medici legali", "r": "Serve la laurea in Medicina con specializzazione.", "i": "Domande entro domenica 3 gennaio 2027.", "u": "https://aslnapoli2nord.iscrizioneconcorsi.it/", "b": "Vai al portale dell’ASL", "end": "2027-01-03T23:59:59+01:00", "k": "campania sanità dirigente medico"},
+{"t": "Comune di Ercolano", "n": "2 istruttori amministrativi", "r": "Con il diploma, a tempo indeterminato.", "i": "Domande entro lunedì 4 gennaio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057", "b": "Vai al bando su inPA", "end": "2027-01-04T23:59:59+01:00", "k": "napoli campania impiegato"},
+{"t": "Comune di Magenta", "n": "2 istruttori amministrativi", "r": "Con il diploma, a tempo indeterminato. In provincia di Milano.", "i": "Domande entro giovedì 7 gennaio 2027. Su inPA cerca “Magenta”.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/", "b": "Cerca su inPA", "end": "2027-01-07T23:59:59+01:00", "k": "lombardia impiegato"},
+{"t": "ARES Sardegna: infermieri", "n": "403 posti a tempo indeterminato", "r": "Per le aziende sanitarie di tutta la Sardegna.", "i": "Domande entro domenica 10 gennaio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=b5953ac3479c45a9ad054e0a679691d5", "b": "Vai al bando su inPA", "end": "2027-01-10T23:59:59+01:00", "k": "infermiere sanità"},
+{"t": "ARES Sardegna: tecnici di radiologia", "n": "51 posti a tempo indeterminato", "r": "Per le aziende sanitarie della Sardegna.", "i": "Domande entro domenica 10 gennaio 2027.", "u": "https://ares-sardegna.iscrizioneconcorsi.it/", "b": "Vai al portale ARES", "end": "2027-01-10T23:59:59+01:00", "k": "sanità tecnico"},
+{"t": "Accademia Militare di Modena", "n": "170 allievi ufficiali dell’Esercito", "r": "Con il diploma, anche per chi lo prende quest’anno.", "i": "Domande entro martedì 12 gennaio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=04654b17f50a420da13e8f37186f517e", "b": "Vai al bando su inPA", "end": "2027-01-12T23:59:59+01:00", "k": "militare divisa forze armate"},
+{"t": "Azienda Zero Veneto", "n": "792 infermieri", "r": "A tempo indeterminato, in 12 aziende sanitarie del Veneto.", "i": "Domande entro le 18:00 di giovedì 14 gennaio 2027.", "u": "https://www.aziendazero.concorsieavvisi.it/index.cfm?action=trasparenza.concorso&id=933", "b": "Vai al bando ufficiale", "end": "2027-01-14T18:00:00+01:00", "k": "infermiere sanità padova"},
+{"t": "Azienda Zero Piemonte", "n": "544 posti nella sanità", "r": "Tecnici di radiologia, di laboratorio e altri profili sanitari.", "i": "Domande entro giovedì 14 gennaio 2027.", "u": "https://www.aziendazero.piemonte.it/concorsiaz0/concorsi-pubblici/", "b": "Vai ai bandi ufficiali", "end": "2027-01-14T23:59:59+01:00", "k": "torino tecnico"},
+{"t": "AST Ascoli Piceno", "n": "20 operatori socio-sanitari", "r": "A tempo indeterminato, negli enti sanitari delle Marche.", "i": "Domande entro giovedì 14 gennaio 2027.", "u": "https://astascolipiceno.selezionieconcorsi.it/", "b": "Vai al bando ufficiale", "end": "2027-01-14T23:59:59+01:00", "k": "oss sanità operatore"},
+{"t": "INAIL", "n": "109 collaboratori tecnici", "r": "Con alcuni diplomi tecnici o con la laurea: controlla quali nel bando.", "i": "Domande entro sabato 16 gennaio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=a14cdbbccabc4dc8be92b88ae2e3679d", "b": "Vai al bando su inPA", "end": "2027-01-16T23:59:59+01:00", "k": "tecnico nazionale diploma"},
+{"t": "Agenzia delle Entrate", "n": "400 funzionari in Lombardia", "r": "Serve la laurea magistrale: la triennale non basta.", "i": "Domande entro lunedì 18 gennaio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=62a78a7bc1724ff3b46fb5b0ab36c6e7", "b": "Vai al bando su inPA", "end": "2027-01-18T23:59:59+01:00", "k": "milano fisco"},
+{"t": "Accademia Navale di Livorno", "n": "171 allievi ufficiali della Marina", "r": "Con il diploma.", "i": "Domande entro mercoledì 20 gennaio 2027, sul portale concorsi della Difesa.", "u": "https://www.difesa.it/amministrazione-trasparente/bandiconcorsopersomil/concorsi/uff/concorso-per-esami-per-lammissione-di-171-allievi-alla-prima-classe-dei-corsi-normali-dellaccademia-navale-per-lanno-accademico-2027-2028/120468.html", "b": "Vai al bando della Difesa", "end": "2027-01-20T23:59:59+01:00", "k": "militare divisa forze armate"},
+{"t": "Accademia Aeronautica di Pozzuoli", "n": "150 allievi ufficiali", "r": "Con il diploma.", "i": "Domande entro mercoledì 20 gennaio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=30e9b6cc19fe45e8b530a86807859438", "b": "Vai al bando su inPA", "end": "2027-01-20T23:59:59+01:00", "k": "militare divisa forze armate napoli"},
+{"t": "Esercito: volontari VFI", "n": "2.300 posti nel secondo blocco", "r": "Con la licenza media, da 18 a 24 anni.", "i": "Le domande aprono il 25 gennaio e chiudono il 23 febbraio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=65252d22b65242d7b4d36883b166dd52", "b": "Vai al bando su inPA", "end": "2027-02-23T23:59:59+01:00", "k": "militare divisa forze armate"},
 {t:"Tutti i concorsi su inPA",r:"Il portale ufficiale del reclutamento pubblico. Puoi filtrare per regione e per bandi aperti.",u:"https://www.inpa.gov.it/bandi-e-avvisi/",b:"Cerca su inPA",k:"comune asl ministero inps agenzia entrate"}];
 const $=i=>document.getElementById(i),f=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const card=x=>`<article><h3>${x.t}</h3>${x.n?`<p class="n">${x.n}</p>`:""}<p>${x.r}</p>${x.i?`<p class="n">${x.i}</p>`:""}${x.d?`<p class="m">Controllato il ${x.d}</p>`:""}<a class="go" href="${x.u}" target="_blank" rel="noopener">${x.b||"Candidati sul sito "+x.t}</a></article>`;
