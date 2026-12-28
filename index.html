@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi assume in Italia</title>
+<meta name="description" content="I link ufficiali per candidarsi alle aziende che assumono in Italia. Cerca per azienda, città o mestiere.">
+<meta property="og:title" content="Chi assume in Italia">
+<meta property="og:description" content="I link ufficiali per candidarsi alle aziende che assumono in Italia.">
+<meta property="og:url" content="https://storieditalia.eu/">
+<link rel="canonical" href="https://storieditalia.eu/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121316);--ink:light-dark(#0e0f11,#f4f2ec);--mute:light-dark(#54585f,#b0b3b9);--line:light-dark(#d9dadd,#33363c);--red:#c9201c;--warn:light-dark(#fdeceb,#331a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}.w{max-width:760px;margin:auto;padding:0 18px}
+:focus-visible{outline:3px solid #2b7de9;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#0e0f11;color:#f4f2ec;padding:30px 0 26px}
+header h1{font-size:clamp(40px,11vw,60px)}
+header p{margin:10px 0 18px;color:#d2d3d6}
+.tri{height:6px;background:linear-gradient(90deg,#00a651 33.3%,#fff 33.3% 66.6%,#ef2b2d 66.6%)}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;height:52px;border:0;border-radius:6px;padding:0 14px;font:17px Barlow,Arial,sans-serif;background:#fff;color:#0e0f11}
+input::placeholder{color:#63676e}
+</style>
+<header><div class="w"><h1>Chi assume in Italia</h1>
+<p>I link ufficiali delle aziende che hai visto su TikTok.</p>
+<label for="q">Cerca azienda, città o mestiere</label>
+<input id="q" type="search" placeholder="Es. Saipem, Torino, cuoco" autocomplete="off"></div></header>
+<div class="tri"></div>
+<style>
+.note{background:var(--warn);padding:14px 0;font-weight:500}
+article{padding:22px 0;border-bottom:1px solid var(--line)}
+article h3{font-size:30px}article p{margin-top:6px}
+.n{font-weight:600}.m{color:var(--mute);font-size:15px}
+.go{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;padding:8px 16px;border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;text-align:center}
+#none{padding:28px 0}h2{font-size:36px;padding-top:34px}
+footer{background:#0e0f11;color:#d2d3d6;margin-top:40px;padding:28px 0 36px}footer p+p{margin-top:10px}footer a{color:#fff}
+</style>
+<div class="note"><p class="w">Non siamo le aziende. Ti candidi solo sul loro sito ufficiale, e nessuno deve chiederti soldi per un colloquio.</p></div>
+<main class="w"><div id="az"><h2>Aziende</h2><div id="list"></div></div>
+<div id="co"><h2>Concorsi pubblici</h2><div id="con"></div></div>
+<p id="none" hidden>Nessun risultato. Prova con il solo nome dell’azienda, oppure scrivici nei commenti su TikTok quale vuoi che controlliamo.</p></main>
+<footer><div class="w"><p>Le offerte cambiano ogni giorno: fa fede il sito dell’azienda o il bando ufficiale.</p>
+<p>TikTok: <a href="https://www.tiktok.com/@storieditalia" target="_blank" rel="noopener">@storieditalia</a><br>Email: info@storieditalia.eu</p></div></footer>
+<script>{
+// Aggiungere in cima l'ultima azienda pubblicata. k = parole extra per la ricerca
+const A=[
+{t:"Banca Sella",n:"45 posizioni nel gruppo Sella",d:"28/12/2026",r:"Guardia giurata a Biella, commerciali di filiale a Torino e Salerno, operatori di sportello a Udine, stage.",u:"https://sellagroup.wd3.myworkdayjobs.com/it-IT/ID01",k:"milano banca"},
+{t:"Saipem",n:"146 posizioni in Italia",d:"27/12/2026",r:"Ingegneri, tecnici, piloti di droni sottomarini. Milano, Fano, Venezia, Livorno.",i:"Molti annunci scadono il 31 dicembre. Sul sito scegli “Italy” nel menu Country.",u:"https://jobs.saipem.com/",k:"mare energia"},
+{t:"Prysmian",r:"Cavi per l’energia. Il sito elenca le offerte di tutto il mondo.",i:"Tocca “Refine Your Search” e scegli l’Italia.",d:"28/12/2026",u:"https://prysmiangroup.wd3.myworkdayjobs.com/Careers",k:"milano magazzino operaio giuntista livorno"},
+{t:"Chiesi Farmaceutici",n:"43 risultati per l’Italia",d:"28/12/2026",r:"Manutentore, produzione, qualità, ricerca, stage. Parma e provincia di Milano.",u:"https://careers.chiesi.com/search/?locationsearch=Italia",k:"clenil farmaci nerviano"},
+{t:"Esselunga",n:"27 annunci",d:"28/12/2026",r:"Addetti alla vendita, panettiere, cuoco, baristi, sorveglianza, categorie protette. Milano, Modena, Verona, Torino, Biella, Brescia, Bolzano e altre città.",u:"https://esselungajob.it/go/Risultati_Ricerca/4414201/",k:"supermercato varese lecco pavia parma asti cameriere"},
+{t:"Snam",n:"62 annunci",d:"28/12/2026",r:"Manutenzione della rete gas, termoidraulici, elettricisti, frigoristi. Padova, Siena, Bologna, Reggio Emilia, Arezzo, Roma, Milano.",u:"https://snam.wd103.myworkdayjobs.com/Carriere",k:"manutentore energia spoleto codroipo pordenone"},
+{t:"Leonardo",r:"Aerospazio, elicotteri, sicurezza informatica. Il sito elenca anche offerte all’estero.",i:"Tocca “Refine Your Search” e scegli l’Italia.",d:"28/12/2026",u:"https://leonardocompany.wd3.myworkdayjobs.com/LeonardoCareerSite",k:"roma genova firenze pomezia vergiate"}];
+const C=[
+{t:"Guardia di Finanza",n:"1.640 allievi finanzieri",r:"Con il diploma. Limite di età di 24 anni, 25 per i posti riservati ai volontari delle Forze Armate.",i:"Domande entro le 12:00 di sabato 2 gennaio 2027.",u:"https://concorsi.gdf.gov.it/",b:"Vai al portale concorsi",end:"2027-01-02T12:00:00+01:00"},
+{t:"Tutti i concorsi su inPA",r:"Il portale ufficiale del reclutamento pubblico. Puoi filtrare per regione e per bandi aperti.",u:"https://www.inpa.gov.it/bandi-e-avvisi/",b:"Cerca su inPA",k:"comune asl ministero inps agenzia entrate"}];
+const $=i=>document.getElementById(i),f=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const card=x=>`<article><h3>${x.t}</h3>${x.n?`<p class="n">${x.n}</p>`:""}<p>${x.r}</p>${x.i?`<p class="n">${x.i}</p>`:""}${x.d?`<p class="m">Controllato il ${x.d}</p>`:""}<a class="go" href="${x.u}" target="_blank" rel="noopener">${x.b||"Candidati sul sito "+x.t}</a></article>`;
+const draw=()=>{const w=f($("q").value).split(/\s+/).filter(Boolean);
+const ok=x=>(!x.end||Date.now()<Date.parse(x.end))&&w.every(s=>f([x.t,x.r,x.n,x.k].join(" ")).includes(s));
+const a=A.filter(ok),c=C.filter(ok);$("list").innerHTML=a.map(card).join("");$("con").innerHTML=c.map(card).join("");
+$("az").hidden=!a.length;$("co").hidden=!c.length;$("none").hidden=!!(a.length+c.length)};
+$("q").addEventListener("input",draw);draw();
+}</script>
+</body></html>
