@@ -40,7 +40,7 @@ input::placeholder{color:#63676e}
 nav{display:flex;border-bottom:1px solid var(--line)}
 nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;color:var(--ink);font-weight:600}
 </style>
-<nav aria-label="Sezioni"><a href="#aziende">Aziende</a><a href="#concorsi">Concorsi</a></nav>
+<nav aria-label="Sezioni"><a href="#aziende">Aziende</a><a href="#concorsi">Concorsi</a><a href="#arrivo">In arrivo</a></nav>
 <style>
 .note{background:var(--warn);padding:14px 0;font-weight:500}
 article{padding:22px 0;border-bottom:1px solid var(--line)}
@@ -54,6 +54,8 @@ footer{background:#0e0f11;color:#d2d3d6;margin-top:40px;padding:28px 0 36px}foot
 <main class="w"><div id="az"><h2 id="aziende">Aziende</h2><div id="list"></div></div>
 <div id="co"><h2 id="concorsi">Concorsi pubblici</h2>
 <p class="m">In ordine di scadenza. Quelli chiusi spariscono da soli. Controllati il 28/12/2026.</p><div id="con"></div></div>
+<div id="ar"><h2 id="arrivo">Concorsi in arrivo</h2>
+<p class="m">Dove manca il pulsante il bando non è ancora uscito. Controllati il 29/12/2026.</p><div id="arr"></div></div>
 <p id="none" hidden>Nessun risultato. Prova con il solo nome dell’azienda, oppure scrivici nei commenti su TikTok quale vuoi che controlliamo.</p></main>
 <footer><div class="w"><p>Le offerte cambiano ogni giorno: fa fede il sito dell’azienda o il bando ufficiale.</p>
 <p>TikTok: <a href="https://www.tiktok.com/@storieditalia" target="_blank" rel="noopener">@storieditalia</a><br>Email: info@storieditalia.eu</p>
@@ -70,7 +72,7 @@ const A=[
 {t:"Leonardo",r:"Aerospazio, elicotteri, sicurezza informatica. Il sito elenca anche offerte all’estero.",i:"Tocca “Refine Your Search” e scegli l’Italia.",d:"28/12/2026",u:"https://leonardocompany.wd3.myworkdayjobs.com/LeonardoCareerSite",k:"roma genova firenze pomezia vergiate"}];
 const C=[
 {"t": "ASST Santi Paolo e Carlo", "n": "100 posti a Milano, contratto di 12 mesi", "r": "50 infermieri, 25 tecnici di laboratorio, 25 tecnici di radiologia.", "i": "Domande entro le 12:00 di giovedì 31 dicembre.", "u": "https://www.asst-santipaolocarlo.it/concorsi", "b": "Vai ai bandi dell’ospedale", "end": "2026-12-31T12:00:00+01:00", "k": "ospedale sanità infermiere"},
-{"t": "Guardia di Finanza", "n": "1.640 allievi finanzieri", "r": "Con il diploma. Controlla i limiti di età nel bando.", "i": "Domande entro le 12:00 di sabato 2 gennaio 2027.", "u": "https://concorsi.gdf.gov.it/", "b": "Vai al portale concorsi", "end": "2027-01-02T12:00:00+01:00", "k": "militare divisa forze armate"},
+{"t": "Guardia di Finanza", "n": "1.640 allievi finanzieri", "r": "Con il diploma, da 18 a 24 anni. 1.005 posti sono riservati ai volontari delle Forze Armate (fino a 25 anni).", "i": "Domande entro le 12:00 di sabato 2 gennaio 2027.", "u": "https://concorsi.gdf.gov.it/", "b": "Vai al portale concorsi", "end": "2027-01-02T12:00:00+01:00", "k": "militare divisa forze armate"},
 {"t": "ASL Alessandria", "n": "10 assistenti sanitari, incarico di 12 mesi", "r": "Serve la laurea nella professione.", "i": "Domande entro sabato 2 gennaio 2027.", "u": "https://www.aslal.it/concorsi-e-selezioni", "b": "Vai ai bandi dell’ASL", "end": "2027-01-02T23:59:59+01:00", "k": "piemonte sanità"},
 {"t": "ASL Napoli 2 Nord", "n": "5 medici legali", "r": "Serve la laurea in Medicina con specializzazione.", "i": "Domande entro domenica 3 gennaio 2027.", "u": "https://aslnapoli2nord.iscrizioneconcorsi.it/", "b": "Vai al portale dell’ASL", "end": "2027-01-03T23:59:59+01:00", "k": "campania sanità dirigente medico"},
 {"t": "Comune di Ercolano", "n": "2 istruttori amministrativi", "r": "Con il diploma, a tempo indeterminato.", "i": "Domande entro lunedì 4 gennaio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=3cffccf8554f40e7b8a409769f143057", "b": "Vai al bando su inPA", "end": "2027-01-04T23:59:59+01:00", "k": "napoli campania impiegato"},
@@ -87,12 +89,22 @@ const C=[
 {"t": "Accademia Aeronautica di Pozzuoli", "n": "150 allievi ufficiali", "r": "Con il diploma.", "i": "Domande entro mercoledì 20 gennaio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=30e9b6cc19fe45e8b530a86807859438", "b": "Vai al bando su inPA", "end": "2027-01-20T23:59:59+01:00", "k": "militare divisa forze armate napoli"},
 {"t": "Esercito: volontari VFI", "n": "2.300 posti nel secondo blocco", "r": "Con la licenza media, da 18 a 24 anni.", "i": "Le domande aprono il 25 gennaio e chiudono il 23 febbraio 2027.", "u": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=65252d22b65242d7b4d36883b166dd52", "b": "Vai al bando su inPA", "end": "2027-02-23T23:59:59+01:00", "k": "militare divisa forze armate"},
 {t:"Tutti i concorsi su inPA",r:"Il portale ufficiale del reclutamento pubblico. Puoi filtrare per regione e per bandi aperti.",u:"https://www.inpa.gov.it/bandi-e-avvisi/",b:"Cerca su inPA",k:"comune asl ministero inps agenzia entrate"}];
+const P=[
+{t:"Marina Militare: volontari VFI",n:"820 posti nel secondo blocco",r:"Equipaggi e Capitanerie di porto. Con la licenza media.",i:"Le domande aprono il 1° giugno e chiudono il 30 giugno 2027.",u:"https://concorsi.difesa.it/mm/VFI/2027/Pagine/home.aspx",b:"Vai al portale della Difesa",end:"2027-06-30T23:59:59+02:00",k:"militare divisa forze armate"},
+{t:"Esercito: volontari VFI, terzo blocco",n:"2.400 posti",r:"Con la licenza media, da 18 a 24 anni.",i:"Le domande aprono il 14 giugno e chiudono il 13 luglio 2027.",u:"https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=65252d22b65242d7b4d36883b166dd52",b:"Vai al bando su inPA",end:"2027-07-13T23:59:59+02:00",k:"militare divisa forze armate"},
+{t:"Ministero dell’Interno",n:"378 funzionari e 347 assistenti",r:"Per gli assistenti basta il diploma.",i:"Posti autorizzati, manca il bando.",k:"viminale prefettura impiegato"},
+{t:"Agenzia delle Entrate: assistenti",n:"335 posti",r:"Atteso il diploma come titolo di studio.",i:"Posti autorizzati, manca il bando.",k:"fisco impiegato"},
+{t:"Agenzia delle Dogane",n:"181 funzionari",r:"Dogane e Monopoli.",i:"Posti autorizzati, manca il bando.",k:"adm"},
+{t:"INPS",n:"705 funzionari e 49 assistenti",r:"Funzionari con la laurea.",i:"Previsti nel piano per il 2027, manca il bando.",k:"previdenza impiegato"},
+{t:"Allievi Carabinieri",r:"Posti da definire.",i:"Periodo stimato: marzo-giugno 2027.",k:"militare divisa forze armate"},
+{t:"Agenti Polizia di Stato",r:"Posti da definire.",i:"Periodo stimato: aprile-maggio 2027.",k:"divisa"},
+{t:"ATA terza fascia",r:"Aggiornamento delle graduatorie della scuola, non un concorso.",i:"Periodo stimato: primavera 2027.",k:"scuola bidello collaboratore scolastico"}];
 const $=i=>document.getElementById(i),f=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const card=x=>`<article><h3>${x.t}</h3>${x.n?`<p class="n">${x.n}</p>`:""}<p>${x.r}</p>${x.i?`<p class="n">${x.i}</p>`:""}${x.d?`<p class="m">Controllato il ${x.d}</p>`:""}<a class="go" href="${x.u}" target="_blank" rel="noopener">${x.b||"Candidati sul sito "+x.t}</a></article>`;
+const card=x=>`<article><h3>${x.t}</h3>${x.n?`<p class="n">${x.n}</p>`:""}<p>${x.r}</p>${x.i?`<p class="n">${x.i}</p>`:""}${x.d?`<p class="m">Controllato il ${x.d}</p>`:""}${x.u?`<a class="go" href="${x.u}" target="_blank" rel="noopener">${x.b||"Candidati sul sito "+x.t}</a>`:""}</article>`;
 const draw=()=>{const w=f($("q").value).split(/\s+/).filter(Boolean);
 const ok=x=>(!x.end||Date.now()<Date.parse(x.end))&&w.every(s=>f([x.t,x.r,x.n,x.k].join(" ")).includes(s));
-const a=A.filter(ok),c=C.filter(ok);$("list").innerHTML=a.map(card).join("");$("con").innerHTML=c.map(card).join("");
-$("az").hidden=!a.length;$("co").hidden=!c.length;$("none").hidden=!!(a.length+c.length)};
+const a=A.filter(ok),c=C.filter(ok),o=P.filter(ok);$("arr").innerHTML=o.map(card).join("");$("ar").hidden=!o.length;$("list").innerHTML=a.map(card).join("");$("con").innerHTML=c.map(card).join("");
+$("az").hidden=!a.length;$("co").hidden=!c.length;$("none").hidden=!!(a.length+c.length+o.length)};
 $("q").addEventListener("input",draw);draw();
 // Conta i clic sui pulsanti: evento "candidati-nome-azienda"
 document.querySelector("main").addEventListener("click",e=>{const a=e.target.closest("a.go");if(!a)return;
