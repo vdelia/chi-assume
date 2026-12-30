@@ -1,6 +1,6 @@
 # Chi assume in Italia
 
-Pagina con i link ufficiali per candidarsi: https://storieditalia.eu
+Pagina con i link ufficiali per candidarsi: https://chiassume.it
 
 Sito statico, un solo file: `index.html`. Pubblicato con GitHub Pages dal branch `main`.
 
