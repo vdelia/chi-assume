@@ -40,7 +40,7 @@ input::placeholder{color:#63676e}
 nav{display:flex;border-bottom:1px solid var(--line)}
 nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;color:var(--ink);font-weight:600}
 </style>
-<nav aria-label="Sezioni"><a href="#aziende">Aziende</a><a href="#concorsi">Concorsi</a><a href="#arrivo">In arrivo</a></nav>
+<nav aria-label="Sezioni"><a href="#aziende">Aziende</a><a href="#concorsi">Concorsi</a><a href="#arrivo">In arrivo</a><a href="#contatti">Contatti</a></nav>
 <style>
 .note{background:var(--warn);padding:14px 0;font-weight:500}
 article{padding:22px 0;border-bottom:1px solid var(--line)}
@@ -48,7 +48,7 @@ article h3{font-size:30px}article p{margin-top:6px}
 .n{font-weight:600}.m{color:var(--mute);font-size:15px}
 .go{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;padding:8px 16px;border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;text-align:center}
 #none{padding:28px 0}h2{font-size:36px;padding-top:34px}
-footer{background:#0e0f11;color:#d2d3d6;margin-top:40px;padding:28px 0 36px}footer p+p{margin-top:10px}footer a{color:#fff}summary{cursor:pointer;padding:12px 0;min-height:44px}
+footer{background:#0e0f11;color:#d2d3d6;margin-top:40px;padding:28px 0 36px}footer p+p{margin-top:10px}footer a{color:#fff}footer h2{padding:0 0 10px;color:#f4f2ec}.mail{display:inline-flex;align-items:center;min-height:44px;font-size:24px;font-weight:600}summary{cursor:pointer;padding:12px 0;min-height:44px}
 </style>
 <div class="note"><p class="w">Non siamo le aziende. Ti candidi solo sul loro sito ufficiale, e nessuno deve chiederti soldi per un colloquio.</p></div>
 <main class="w"><div id="az"><h2 id="aziende">Aziende</h2><div id="list"></div></div>
@@ -57,9 +57,12 @@ footer{background:#0e0f11;color:#d2d3d6;margin-top:40px;padding:28px 0 36px}foot
 <div id="ar"><h2 id="arrivo">Concorsi in arrivo</h2>
 <p class="m">Dove manca il pulsante il bando non è ancora uscito. Controllati il 29/12/2026.</p><div id="arr"></div></div>
 <p id="none" hidden>Nessun risultato. Prova con il solo nome dell’azienda, oppure scrivici nei commenti su TikTok quale vuoi che controlliamo.</p></main>
-<footer><div class="w"><p>Le offerte cambiano ogni giorno: fa fede il sito dell’azienda o il bando ufficiale.</p>
-<p>TikTok: <a href="https://www.tiktok.com/@storieditalia" target="_blank" rel="noopener">@storieditalia</a><br>Email: info@storieditalia.eu</p>
-<details><summary>Privacy e statistiche</summary><p>Usiamo GoatCounter per contare le visite e i clic sui pulsanti. Non usa cookie e non salva il tuo indirizzo IP. Raccoglie dati aggregati: pagina di provenienza, Paese, lingua, browser, sistema operativo e larghezza dello schermo. Non registriamo quello che scrivi nella ricerca. I dati stanno su server in Germania e Finlandia. Per domande scrivi all’email qui sopra.</p></details></div></footer>
+<footer><div class="w"><h2 id="contatti">Contatti</h2>
+<p><a class="mail" href="mailto:info@chiassume.it">info@chiassume.it</a></p>
+<p>Scrivici per segnalare un errore, un link che non funziona o un’azienda che assume. Non mandarci il CV: ti candidi solo sul sito ufficiale dell’azienda.</p>
+<p>TikTok: <a href="https://www.tiktok.com/@storieditalia" target="_blank" rel="noopener">@storieditalia</a></p>
+<p>Le offerte cambiano ogni giorno: fa fede il sito dell’azienda o il bando ufficiale.</p>
+<details><summary>Privacy e statistiche</summary><p>Usiamo GoatCounter per contare le visite e i clic sui pulsanti. Non usa cookie e non salva il tuo indirizzo IP. Raccoglie dati aggregati: pagina di provenienza, Paese, lingua, browser, sistema operativo e larghezza dello schermo. Non registriamo quello che scrivi nella ricerca. I dati stanno su server in Germania e Finlandia. Per domande scrivi a info@chiassume.it.</p></details></div></footer>
 <script>{
 // Aggiungere in cima l'ultima azienda pubblicata. k = parole extra per la ricerca
 const A=[
